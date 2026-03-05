@@ -1,0 +1,8 @@
+# Binary
+rum-es-ingestor
+
+# Environment (contains secrets)
+.env
+
+# Go build cache
+*.test

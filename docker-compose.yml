@@ -1,0 +1,50 @@
+version: "3.9"
+
+services:
+  rum-es-ingestor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rum-es-ingestor:latest
+    container_name: rum-es-ingestor
+    restart: unless-stopped
+
+    # Expose Prometheus metrics + health endpoint
+    ports:
+      - "8071:8071"
+
+    environment:
+      # Kafka
+      KAFKA_BROKERS: "10.1.92.125:9092"
+      KAFKA_GROUP_ID: "rum-es-ingestor"
+      KAFKA_TOPICS: "rum-input,rum-logs-input,session-replay-input"
+
+      # Elasticsearch
+      ELASTIC_URL: "http://10.1.93.9:9200"
+      ELASTIC_USERNAME: "elastic"
+      ELASTIC_PASSWORD: "${ELASTIC_PASSWORD}"   # loaded from .env
+
+      # Bulk Indexer
+      ES_BULK_SIZE: "524288"
+      ES_FLUSH_INTERVAL: "5s"
+      ES_NUM_WORKERS: "4"
+
+      # Service
+      SERVICE_PORT: "8071"
+
+    # Kafka broker hostname must resolve inside the container
+    extra_hosts:
+      - "kafka-cluster-cp-kafka-0.broker-headless.vsmaps:10.1.92.125"
+
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/healthz || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"
