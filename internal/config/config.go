@@ -31,7 +31,7 @@ type Config struct {
 
 // TopicAlias maps a Kafka topic name to its target Elasticsearch alias.
 var TopicAlias = map[string]string{
-	"rum-input":            "vunet-rum-trace",
+	"vunet-rum-traces-input":            "vunet-rum-trace",
 	"rum-logs-input":       "vunet-rum-logs",
 	"session-replay-input": "vunet-rum-session",
 }
@@ -41,7 +41,7 @@ func Load() (*Config, error) {
 	brokersRaw := getEnv("KAFKA_BROKERS", "10.1.92.125:9092")
 	brokers := strings.Split(brokersRaw, ",")
 
-	topicsRaw := getEnv("KAFKA_TOPICS", "rum-input,rum-logs-input,session-replay-input")
+	topicsRaw := getEnv("KAFKA_TOPICS", "vunet-rum-traces-input,rum-logs-input,session-replay-input")
 	topics := strings.Split(topicsRaw, ",")
 
 	bulkSize, err := strconv.Atoi(getEnv("ES_BULK_SIZE", "524288")) // ~512KB default

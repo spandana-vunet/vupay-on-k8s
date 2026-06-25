@@ -62,7 +62,7 @@ func Transform(topic string, partition int, offset int64, raw []byte) (map[strin
 	var err error
 
 	switch topic {
-	case "rum-input":
+	case "vunet-rum-traces-input":
 		doc, err = TransformTrace(raw)
 	case "rum-logs-input":
 		doc, err = TransformLog(raw)

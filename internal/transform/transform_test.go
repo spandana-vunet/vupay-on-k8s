@@ -143,11 +143,11 @@ func TestTransformSession_KeepsMessageRaw(t *testing.T) {
 func TestTransform_Dispatcher(t *testing.T) {
 	raw := `{"timestamp":"2024-01-01T00:00:00Z"}`
 
-	doc, err := transform.Transform("rum-input", 1, 100, []byte(raw))
+	doc, err := transform.Transform("vunet-rum-traces-input", 1, 100, []byte(raw))
 	if err != nil {
-		t.Fatalf("rum-input: %v", err)
+		t.Fatalf("vunet-rum-traces-input: %v", err)
 	}
-	if doc["topic"] != "rum-input" || doc["partition"] != 1 || doc["offset"] != int64(100) {
+	if doc["topic"] != "vunet-rum-traces-input" || doc["partition"] != 1 || doc["offset"] != int64(100) {
 		t.Errorf("metadata not injected correctly: %v", doc)
 	}
 

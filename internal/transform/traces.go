@@ -5,7 +5,7 @@ import (
 	"fmt"
 )
 
-// TransformTrace handles messages from the "rum-input" topic.
+// TransformTrace handles messages from the "vunet-rum-traces-input" topic.
 // Rules:
 //   - Rename "timestamp" → "@timestamp"
 //   - Lift geo fields from attributes["geo.location.lat/lon"] to top-level geo.location.*

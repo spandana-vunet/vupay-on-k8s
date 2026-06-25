@@ -14,7 +14,7 @@ func main() {
 		broker = "10.1.92.125:9092"
 	}
 
-	topics := []string{"rum-input", "rum-logs-input", "session-replay-input"}
+	topics := []string{"vunet-rum-traces-input", "rum-logs-input", "session-replay-input"}
 
 	for _, topic := range topics {
 		conn, err := kafkago.DialLeader(context.Background(), "tcp", broker, topic, 0)
